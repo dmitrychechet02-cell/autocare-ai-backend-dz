@@ -46,6 +46,9 @@ button,
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-ink);
   font-size: 24px;
   font-weight: 700;
@@ -69,6 +72,9 @@ button,
 .header-label { color: var(--color-muted); }
 
 .storage-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
   color: var(--color-accent-foreground);
   letter-spacing: 0;
@@ -143,6 +149,12 @@ button,
   background: var(--color-soft-accent);
   color: var(--color-accent-foreground);
   font-size: 24px;
+}
+
+.control-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
 }
 
 .control-card.is-due .control-icon { background: #FFF1F0; color: var(--color-danger); }
@@ -238,6 +250,12 @@ button[type="submit"]:hover { background: #286349; }
   background: var(--color-soft-accent);
   color: var(--color-accent-foreground);
   font-size: 16px;
+}
+
+.card-head > span:last-child svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
 }
 
 .card > p { margin-bottom: 24px; }

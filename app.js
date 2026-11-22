@@ -25,6 +25,27 @@
     alert.hidden = false;
   }
 
+  function setIcon(element, name) {
+    element.replaceChildren();
+    const icon = document.createElement('i');
+    icon.dataset.lucide = name;
+    icon.setAttribute('aria-hidden', 'true');
+    element.append(icon);
+  }
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
+    }
+  }
+
+  function startMotion() {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !window.gsap) return;
+    window.gsap.from('.intro > *', { opacity: 0, y: 12, duration: 0.45, stagger: 0.08, ease: 'power2.out' });
+    window.gsap.from('.control-card, .card', { opacity: 0, y: 16, duration: 0.45, stagger: 0.08, delay: 0.12, ease: 'power2.out' });
+  }
+
   function validStoredState(value) {
     return value && typeof value === 'object' && Array.isArray(value.tasks) && Array.isArray(value.expenses) && ('car' in value);
   }
@@ -117,7 +138,7 @@
     card.classList.remove('is-due');
 
     if (!state.car) {
-      icon.textContent = '◷';
+      setIcon(icon, 'calendar-clock');
       kicker.textContent = 'КОНТРОЛЬ ОБСЛУЖИВАНИЯ';
       title.textContent = 'Добавьте автомобиль';
       message.textContent = 'Укажите марку, модель, год и текущий пробег, чтобы вести историю и планировать обслуживание.';
@@ -128,7 +149,7 @@
     }
 
     if (!state.tasks.length) {
-      icon.textContent = '◷';
+      setIcon(icon, 'calendar-clock');
       kicker.textContent = 'КОНТРОЛЬ ОБСЛУЖИВАНИЯ';
       title.textContent = 'Пока нет запланированных работ';
       message.textContent = 'Добавьте первую работу и срок по дате, пробегу или обоим критериям.';
@@ -141,7 +162,7 @@
     const next = [...state.tasks].map(task => ({ task, status: taskStatus(task) })).sort((a, b) => a.status.order - b.status.order)[0];
     if (next.status.isDue) {
       card.classList.add('is-due');
-      icon.textContent = '⚠';
+      setIcon(icon, 'triangle-alert');
       kicker.textContent = 'ТРЕБУЕТ ВНИМАНИЯ';
       title.textContent = next.status.dueTitle;
       message.textContent = `${next.task.title}. ${next.status.details}.`;
@@ -151,7 +172,7 @@
       return;
     }
 
-    icon.textContent = '◷';
+    setIcon(icon, 'calendar-clock');
     kicker.textContent = 'БЛИЖАЙШАЯ РАБОТА';
     title.textContent = next.task.title;
     message.textContent = `${next.status.details}. Срок задан вами — сверяйте интервалы с руководством автомобиля.`;
@@ -231,6 +252,7 @@
     renderVehicle();
     renderTasks();
     renderExpenses();
+    refreshIcons();
   }
 
   function validateCar(form, data) {
@@ -364,4 +386,5 @@
 
   if (storageReadFailed) showAlert('Не удалось прочитать сохранённые данные. Новые записи не будут сохранены поверх старых, пока проблема не будет проверена.');
   render();
+  startMotion();
 })();
