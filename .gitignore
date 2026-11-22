@@ -3,3 +3,5 @@
 
 # Regenerable research cache; the Markdown research artifacts remain versioned.
 /.planning/research/.cache/
+
+.vercel

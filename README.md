@@ -23,6 +23,10 @@ py -m http.server 4173
 
 В репозитории есть [`vercel.json`](vercel.json) со статической конфигурацией и базовыми security-заголовками.
 
+## Демо
+
+Production-версия: [autocare-ai-sooty.vercel.app](https://autocare-ai-sooty.vercel.app/)
+
 ### Vercel
 
 1. Загрузите репозиторий в GitHub/GitLab/Bitbucket.
