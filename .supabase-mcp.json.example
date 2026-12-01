@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "supabase-autocare-readonly": {
+      "url": "https://mcp.supabase.com/mcp?project_ref=sizyfgzyhwgdazxevaaq&read_only=true&features=database%2Cdocs"
+    }
+  }
+}

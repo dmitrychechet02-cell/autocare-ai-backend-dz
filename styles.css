@@ -80,6 +80,16 @@ button,
   letter-spacing: 0;
 }
 
+.header-action {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
 .app-shell { max-width: 1280px; margin: 0 auto; }
 
 .intro {
@@ -135,6 +145,18 @@ button,
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 16px;
+}
+
+.auth-card {
+  width: min(calc(100% - 32px), 520px);
+  margin: 24px clamp(16px, 7vw, 96px) 0;
+}
+
+.auth-actions,
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .control-card.is-due { border-left: 6px solid var(--color-danger); }
@@ -374,6 +396,8 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
   background: var(--color-surface);
 }
 
+.item-actions .item-delete { min-height: 36px; padding: 6px 10px; }
+
 .item-delete,
 .button-secondary { color: var(--color-ink); border-color: var(--color-border); }
 
@@ -432,6 +456,7 @@ dialog::backdrop { background: rgb(11 47 33 / .48); }
   .site-header { min-height: 64px; padding: 12px 16px; gap: 12px; }
   .header-label { display: none; }
   .storage-label { font-size: 14px; }
+  .header-action { min-height: 36px; }
   .intro { padding: 40px 16px 28px; }
   .control-card { margin: 16px; grid-template-columns: 48px minmax(0, 1fr); padding: 16px; }
   .control-card .button { grid-column: 1 / -1; width: 100%; }
@@ -439,6 +464,7 @@ dialog::backdrop { background: rgb(11 47 33 / .48); }
   .section-head > span { display: none; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .card { padding: 16px; }
+  .auth-card { margin: 16px; width: auto; }
   .card:last-child { grid-column: auto; }
   footer { align-items: flex-start; flex-direction: column; padding: 24px 16px; }
 }
@@ -448,6 +474,7 @@ dialog::backdrop { background: rgb(11 47 33 / .48); }
   .fields > button { grid-column: auto; }
   .item { flex-direction: column; }
   .item-delete { width: 100%; }
+  .item-actions { width: 100%; }
   .dialog-actions > * { flex: 1 1 100%; }
 }
 

@@ -5,3 +5,6 @@
 /.planning/research/.cache/
 
 .vercel
+node_modules/
+.env
+.env.tmp-*

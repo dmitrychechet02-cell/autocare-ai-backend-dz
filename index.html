@@ -12,7 +12,8 @@
   <header class="site-header">
     <a class="logo" href="#control" aria-label="АвтоРитм: к контролю обслуживания"><i data-lucide="car-front" aria-hidden="true"></i> авто<span>ритм</span></a>
     <span class="header-label">ЛИЧНАЯ СЕРВИСНАЯ КНИЖКА</span>
-    <span class="storage-label"><i data-lucide="hard-drive" aria-hidden="true"></i> Данные только на устройстве</span>
+    <span class="storage-label" id="account-label"><i data-lucide="shield-check" aria-hidden="true"></i> Защищённое хранение</span>
+    <button id="logout" class="header-action" type="button" hidden>Выйти</button>
   </header>
 
   <main class="app-shell">
@@ -25,7 +26,25 @@
     <p id="app-status" class="notice notice-success" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <p id="app-alert" class="notice notice-error" role="alert" hidden></p>
 
-    <section class="control-card" id="control" aria-labelledby="control-title">
+    <section id="auth-card" class="card auth-card" aria-labelledby="auth-title">
+      <div class="card-head"><span>МОЙ АККАУНТ</span><span aria-hidden="true"><i data-lucide="shield-check"></i></span></div>
+      <h2 id="auth-title">Войдите, чтобы сохранить историю</h2>
+      <p>Данные автомобиля, план и расходы хранятся в вашей учётной записи и доступны только вам.</p>
+      <form id="auth-form" class="stack" novalidate>
+        <label for="auth-email">Email
+          <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label for="auth-password">Пароль
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов">
+        </label>
+        <div class="auth-actions">
+          <button type="submit" data-auth-action="login">Войти</button>
+          <button type="submit" data-auth-action="register" class="button-secondary">Создать аккаунт</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="control-card" id="control" aria-labelledby="control-title" data-auth-required hidden>
       <div class="control-icon" id="control-icon" aria-hidden="true"><i data-lucide="calendar-clock"></i></div>
       <div class="control-copy">
         <p class="eyebrow" id="control-kicker">КОНТРОЛЬ ОБСЛУЖИВАНИЯ</p>
@@ -35,20 +54,20 @@
       <a id="control-action" class="button button-primary" href="#vehicle" data-focus-target="car-make">Открыть паспорт автомобиля</a>
     </section>
 
-    <section class="workspace" aria-label="Сервисная книжка">
+    <section class="workspace" id="workspace" aria-label="Сервисная книжка" data-auth-required hidden>
       <div class="section-head">
         <div>
           <p class="eyebrow">ВАШ ГАРАЖ</p>
           <h2>Всё важное — в одном месте</h2>
         </div>
-        <span>Локальный прототип</span>
+        <span>Данные в аккаунте</span>
       </div>
 
       <div class="grid">
         <article class="card" id="vehicle" aria-labelledby="vehicle-title">
           <div class="card-head"><span>01 / АВТОМОБИЛЬ</span><span aria-hidden="true"><i data-lucide="car-front"></i></span></div>
           <h2 id="vehicle-title">Мой автомобиль</h2>
-          <p>Сохраните паспорт автомобиля. Эти данные остаются в текущем браузере и на этом устройстве.</p>
+          <p>Сохраните паспорт автомобиля. Эти данные доступны после входа в ваш аккаунт.</p>
           <form id="car-form" class="fields" novalidate>
             <label for="car-make">Марка
               <input id="car-make" name="make" autocomplete="organization" required aria-describedby="car-make-error" placeholder="Например, Lada">
@@ -104,7 +123,7 @@
         <article class="card" id="history" aria-labelledby="history-title">
           <div class="card-head"><span>03 / ИСТОРИЯ И РАСХОДЫ</span><span aria-hidden="true"><i data-lucide="receipt"></i></span></div>
           <h2 id="history-title">Всё, что сделано</h2>
-          <p>Записывайте обслуживание и стоимость — история сохранится в этом браузере.</p>
+          <p>Записывайте обслуживание и стоимость — история надёжно сохраняется в вашем аккаунте.</p>
           <form id="expense-form" class="stack" novalidate>
             <label for="expense-title">Работа или расход
               <input id="expense-title" name="title" required aria-describedby="expense-title-error" placeholder="Например, масло и фильтр">
@@ -144,6 +163,27 @@
       <div class="dialog-actions">
         <button id="cancel-delete" class="button-secondary" type="button">Отмена</button>
         <button id="confirm-delete" class="button-danger" type="button">Удалить запись</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="complete-dialog" aria-labelledby="complete-title">
+    <form id="complete-form" class="dialog-content" novalidate>
+      <p class="eyebrow">ЗАВЕРШЕНИЕ РАБОТЫ</p>
+      <h2 id="complete-title">Записать выполненную работу</h2>
+      <p id="complete-message">Расход будет добавлен в историю, а задача исчезнет из плана.</p>
+      <label for="complete-amount">Сумма, ₽
+        <input id="complete-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="8 500">
+      </label>
+      <label for="complete-date">Дата
+        <input id="complete-date" name="date" type="date" required>
+      </label>
+      <label for="complete-mileage">Пробег, км <span class="optional">необязательно</span>
+        <input id="complete-mileage" name="mileage" type="number" inputmode="numeric" min="0" placeholder="85 000">
+      </label>
+      <div class="dialog-actions">
+        <button id="cancel-complete" class="button-secondary" type="button">Отмена</button>
+        <button type="submit">Завершить и сохранить</button>
       </div>
     </form>
   </dialog>

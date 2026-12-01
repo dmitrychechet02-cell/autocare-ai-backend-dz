@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "autoritm-postgres-readonly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@0.6.2",
+        "postgresql://autocare_api:autocare_dev_password@localhost:5432/autocare"
+      ]
+    }
+  }
+}
